@@ -1,0 +1,31 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+            // Menambahkan kolom 'role' sebagai string dengan nilai default 'user'
+            // dan menempatkannya setelah kolom 'email'.
+            $table->string('role')->default('user')->after('email');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+            // Saat rollback migrasi, kolom 'role' akan dihapus.
+            $table->dropColumn('role');
+        });
+    }
+};
